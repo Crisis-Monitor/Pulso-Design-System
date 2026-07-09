@@ -106,3 +106,18 @@ export function PulsoCard({ title, description, children, footer, interactive = 
 - Não misture ações de pesos diferentes sem alinhamento visual consistente.
 - Footer deve conter ações do card, não navegação global.
 - Evite cards clicáveis com ações internas conflitantes.
+
+## Variantes de contenção
+
+Duas variantes, com papéis distintos (regra consolidada no Crisis Monitor, Issue Crisis-Monitor/Crisis-Monitor#372):
+
+| Variante | Aparência | Quando usar |
+|----------|-----------|-------------|
+| `flat` | borda sutil, sem sombra | Card de seção — agrupamento de conteúdo dentro da página (dashboards, abas, listagens) |
+| `default` | borda + sombra suave | Conteúdo elevado — dialogs, popovers e destaques que flutuam sobre a página |
+
+Nunca reimplemente contenção de seção com classes ad-hoc por tela: se a página precisa agrupar conteúdo, é `flat`; se o conteúdo flutua, é `default`.
+
+## Títulos dentro do card
+
+Header de card usa a utility `text-heading` da escala tipográfica (18px, peso 600). Cabeçalho de seção da página usa `text-title`; título de página usa `text-display`. Não recomponha títulos com `text-sm font-semibold` e afins — as utilities já carregam tamanho, peso e line-height.
