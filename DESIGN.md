@@ -859,6 +859,11 @@ Todos os elementos interativos devem ter `focus-visible:outline-none focus-visib
 - radius: `{shapes.radius.surface}` (1.1rem)
 - shadow: `{elevation.shadow-soft}`
 - Padding interno: `--space-comfortable` ou `--space-airy`
+- Variantes: `default`, `flat`
+
+**Regra de contenção (Crisis Monitor, Issue Crisis-Monitor/Crisis-Monitor#372):** `flat` (borda sutil, sem sombra) é o card de seção — todo agrupamento de conteúdo dentro da página (Analytics, Comparativo, abas de detalhe). `default` (com sombra) é reservado a conteúdo elevado: dialogs, popovers e destaques que flutuam sobre a página. Nunca reimplementar contenção de seção com classes ad-hoc por tela.
+
+**Títulos em contexto:** título de página = utility `text-display`; cabeçalho de seção = `text-title`; header de card = `text-heading`. As utilities vivem no `@theme` do produto e carregam tamanho, peso e line-height da escala — não recompor com `text-sm font-semibold` e afins.
 
 ### Input
 
