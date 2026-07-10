@@ -109,6 +109,20 @@ export function PulsoResponsiveSheet({ open, title, description, children, contr
   </Tabs.Tab>
 </Tabs>
 
+## Composição interna (Padrão 8)
+
+O Sheet tem três regiões com papéis fixos:
+
+| Região | Regra |
+|--------|-------|
+| Header | fixo; kicker + título + descrição — o conteúdo não repete esse título |
+| Conteúdo | scrollável (`min-h-0 flex-1`); seções separadas por **divisor + espaço em branco**, nunca por caixas com borda |
+| Footer | fixo; ação principal à esquerda |
+
+**Regra de contenção única:** dentro de um Sheet, no máximo um nível de contenção visual (tint suave sem borda, ex. `bg-muted/10`) — nunca bloco com borda dentro de bloco com borda. Hierarquia interna se faz com kicker/título/divisor, não com molduras. Métricas resumidas viram linhas de definição (kicker em cima, valor embaixo), não grade de caixinhas.
+
+**Anti-padrão:** repetir o título do Sheet numa "caixa-mãe" interna que envolve todo o conteúdo — o header já cumpre esse papel.
+
 ## Regras
 
 1. Não use Responsive Sheet para alerta bloqueante; use Dialog.
@@ -116,3 +130,4 @@ export function PulsoResponsiveSheet({ open, title, description, children, contr
 3. Side sheet deve preservar contexto da lista por trás.
 4. Bottom sheet deve respeitar polegar, gesto de fechamento e scroll interno.
 5. Conteúdo assistido por IA precisa manter rastreabilidade visível.
+6. Sheet nunca abre outra Sheet (sem empilhamento); ações destrutivas em DropdownMenu, não expostas.

@@ -865,6 +865,18 @@ Todos os elementos interativos devem ter `focus-visible:outline-none focus-visib
 
 **Títulos em contexto:** título de página = utility `text-display`; cabeçalho de seção = `text-title`; header de card = `text-heading`. As utilities vivem no `@theme` do produto e carregam tamanho, peso e line-height da escala — não recompor com `text-sm font-semibold` e afins.
 
+### Sheet (composição interna — Padrão 8)
+
+| Região | Regra |
+|--------|-------|
+| Header | fixo; kicker + título + descrição — o conteúdo NÃO repete esse título |
+| Conteúdo | scrollável (`min-h-0 flex-1`); seções separadas por **divisor + espaço em branco**, nunca por caixas com borda |
+| Footer | fixo; ação principal à esquerda (`shrink-0 border-t`) |
+
+**Regra de contenção (Crisis Monitor, Issue Crisis-Monitor/Crisis-Monitor#374):** dentro de um Sheet, no máximo **um** nível de contenção visual (tint suave sem borda, ex. `bg-muted/10`) — nunca bloco com borda dentro de bloco com borda. Hierarquia interna se faz com kicker/título/divisor, não com molduras. Métricas resumidas viram linhas de definição (kicker em cima, valor embaixo), não grade de caixinhas.
+
+**Anti-padrão conhecido:** repetir o título do Sheet numa "caixa-mãe" interna que envolve todo o conteúdo — o header já cumpre esse papel.
+
 ### Input
 
 - bg: `transparent`
