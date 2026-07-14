@@ -923,7 +923,7 @@ Todos os elementos interativos devem ter `focus-visible:outline-none focus-visib
 
 **DON'T:**
 - Não use peso 800+ para texto de corpo
-- Não use tamanhos abaixo de 11px (`--text-xs`)
+- Não use tamanhos abaixo de 11px (`--text-xs`) — únicas exceções documentadas: rótulos de eixo em SVG (9–10px) e contadores em micro-badges ≤16px (mín. 10px); ver Foundations → Typography
 - Não misture fontes — Manrope para tudo exceto código
 
 ### Espaçamento
