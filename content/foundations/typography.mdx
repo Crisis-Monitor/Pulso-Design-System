@@ -28,6 +28,19 @@ Pulso v3 usa tipografia como assinatura. A identidade deve sobreviver em monocro
 | `--text-label` | 12px | Labels e badges |
 | `--text-micro` | 11px | Kicker e metadados |
 
+## Piso tipográfico
+
+**11px (`--text-micro`) é o menor tamanho de texto de UI** — inclusive kickers, badges e chips `sm`. Abaixo disso a leitura falha para baixa visão e telas densas.
+
+Exceções documentadas (e apenas elas):
+
+| Exceção | Mínimo | Por quê |
+|---|---:|---|
+| Rótulos de eixo em gráficos SVG | 9–10px | Convenção de data-viz; o dado tem redundância textual fora do gráfico |
+| Contadores numéricos em micro-badges ≤16px | 10px | Ex.: contador de pendências em AvatarGroup compacto; o número tem rótulo acessível equivalente |
+
+Qualquer nova exceção precisa ser registrada aqui — não no componente.
+
 ## Line-height e tracking
 
 | Token | Valor | Uso |

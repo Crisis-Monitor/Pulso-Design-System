@@ -16,9 +16,11 @@ Todo controle interativo do Pulso precisa suportar navegação por teclado, foco
 | Propriedade | Valor |
 |---|---|
 | Cor | `--ring` |
+| Contraste | ≥ 3.0:1 sobre a superfície, nos dois temas (WCAG 2.4.7) — em tokens `color-mix`, isso pede opacidade ≥ 80% da cor de marca sobre fundo claro |
 | Espessura | `2px` |
 | Offset | `2px` |
 | Pseudo-classe | `:focus-visible` |
+| Cobertura | Regra global de `:focus-visible` no CSS base — nenhum elemento focável fica sem anel por omissão |
 | Remoção | Nunca remover sem substituto estrutural equivalente |
 
 ## Mapa mínimo de teclado
@@ -53,7 +55,8 @@ Todo controle interativo do Pulso precisa suportar navegação por teclado, foco
 
 | Evitar | Correção |
 |---|---|
-| `outline: none` sem substituto | Usar `:focus-visible` com `--ring` |
+| `outline: none` sem substituto | Usar `:focus-visible` com `--ring` — componentes com ring próprio continuam válidos, desde que o anel resultante seja visível |
+| Ring com opacidade baixa (< 3:1 no tema claro) | Elevar a opacidade do `--ring` até passar 3:1 |
 | Ação disponível apenas por hover | Expor ação no fluxo de teclado |
 | Modal que deixa foco escapar | Prender foco até fechar |
 | Ordem DOM diferente da ordem visual | Reordenar DOM ou layout |

@@ -26,7 +26,7 @@ O Pulso adota **WCAG 2.1 AA** como mínimo para todo texto de produto e mira **A
 |---|---|---|
 | `--foreground` sobre `--background` | **AA obrigatório** | Corpo, tabelas e leitura contínua |
 | `--fg-secondary` sobre `--background` | **AA obrigatório** | Metadados e descrições de apoio |
-| `--fg-subtle` sobre `--background` | **AA large ou decorativo** | Kicker, label secundário, linhas auxiliares |
+| `--fg-subtle` sobre `--background` | **AA obrigatório** | Kicker, label secundário, linhas auxiliares — se o token falhar AA em alguma superfície, recalibre o token no produto, não rebaixe a exigência |
 | `--destructive` sobre `--destructive-bg` | **AAA alvo** | Erros e ações irreversíveis |
 | `--risk-critical-text` sobre `--risk-critical-bg` | **AAA alvo** | Risco crítico e anúncio assertivo |
 | `--primary-foreground` sobre `--primary` | **AA obrigatório** | CTA e seleção ativa |
@@ -36,6 +36,7 @@ O Pulso adota **WCAG 2.1 AA** como mínimo para todo texto de produto e mira **A
 | Intenção | Regra | Anti-pattern |
 |---|---|---|
 | Texto de decisão | Usar par foreground/background com AA | Texto crítico em `fg-subtle` |
+| Clarear texto | Usar o próximo nível da escala de foreground | Opacidade sobre texto (`text-muted-foreground/60` etc.) — quebra o contraste no tema claro |
 | Estado de risco | Cor + label + glifo | Chip que muda só hue |
 | Estado disabled | Pode ficar abaixo de AA se não aciona decisão | Disabled usado para explicar regra |
 | Dado visual | Legenda textual acompanha cor | Gráfico que depende só da série colorida |
@@ -43,7 +44,8 @@ O Pulso adota **WCAG 2.1 AA** como mínimo para todo texto de produto e mira **A
 
 ## Checklist de revisão
 
-- Todo texto de produto passa AA em light e dark.
+- Todo texto de produto passa AA em light e dark — **inclusive `fg-subtle`**: todo texto legível precisa de ≥4.5:1 sobre a superfície em que aparece.
+- Nenhum texto é clareado por opacidade; a hierarquia vem da escala de foreground.
 - Estados `high` e `critical` têm contraste superior ao texto comum.
 - Gráficos têm legenda, rótulo ou redundância textual.
 - `fg-subtle` não comunica decisão, erro ou consequência.
