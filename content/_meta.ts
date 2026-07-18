@@ -1,5 +1,6 @@
 export default {
   index: 'Overview',
+  about: 'Sobre o criador',
   showcase: 'Showcase',
   'getting-started': 'Getting started',
   release: 'Release',
